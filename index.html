@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volant pour manette Xbox</title>
+<style>
+:root{--encre:#16191d;--papier:#dfe5e8;--rouge:#c12e1f;--trait:#16191d2e;--gris:#4d565e}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{font:15px/1.45 Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;color:var(--encre);background:var(--papier);display:grid;grid-template-columns:1fr 330px;height:100dvh;overflow:hidden}
+#scene{position:relative;min-width:0;min-height:0}canvas{display:block;width:100%;height:100%;outline-offset:-3px;touch-action:none}
+#msg{position:absolute;left:24px;bottom:20px;color:var(--gris)}
+#vues{position:absolute;left:20px;top:18px;display:flex;gap:6px;flex-wrap:wrap}
+aside{background:#f3f6f7;border-left:1px solid var(--trait);padding:26px 24px;overflow:auto;display:flex;flex-direction:column;gap:22px}
+h1{font-size:27px;line-height:1.1;font-weight:700;letter-spacing:-.01em;text-wrap:balance}h2{font-size:15px;font-weight:700;margin-bottom:8px}p{color:var(--gris)}
+button{font:inherit;color:inherit;background:#fff;border:1px solid var(--trait);border-radius:6px;padding:9px 13px;cursor:pointer;min-height:40px;user-select:none;touch-action:manipulation}button:hover{border-color:var(--encre)}button[aria-pressed=true],button.on{background:var(--encre);color:#fff}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pal button{min-height:52px;touch-action:none}.pal button.on{background:var(--rouge);border-color:var(--rouge)}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--rouge);height:30px}
+.l{display:flex;justify-content:space-between;gap:12px}.l b{font-variant-numeric:tabular-nums}
+.col{display:flex;flex-direction:column;gap:8px}dl{border-top:1px solid var(--trait)}dl div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--trait)}dt{color:var(--gris)}dd{margin:0;font-weight:700}
+a{color:var(--encre);font-weight:700;text-underline-offset:3px}
+@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:52dvh 1fr}aside{border-left:0;border-top:1px solid var(--trait);padding:18px 16px;gap:18px}#vues{left:10px;top:10px}#vues button{padding:6px 10px}h1{font-size:23px}#msg{left:14px;bottom:10px}}
+</style><script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head><body>
+<div id="scene"><canvas id="vue" tabindex="0" aria-label="Volant en 3D, à faire tourner à la souris ou au doigt"></canvas><div id="vues"><button data-v="joueur">Joueur</button><button data-v="arriere">Arrière</button><button data-v="stick">Stick</button><button data-v="cote">Côté</button></div><div id="msg" role="status">Chargement du volant…</div></div>
+<aside><header><h1>Volant pour ta manette Ice Breaker</h1><p style="margin-top:8px">La manette se pose à l’arrière. Tout est mécanique.</p></header>
+<section><div class="l"><h2><label for="v">Tourner le volant</label></h2><b id="deg">0°</b></div><input id="v" type="range" min="-90" max="90" step="1" value="0"><div class="l"><span>Stick gauche</span><b id="st">0,0 mm</b></div></section>
+<section><h2>Tirer les palettes</h2><div class="pal"><button id="frein">Freiner</button><button id="gaz">Accélérer</button></div><p style="margin-top:8px">Au clavier : flèches du clavier.</p></section>
+<section class="col"><button id="demo" aria-pressed="true">Démo automatique</button><button id="rayon" aria-pressed="false">Voir à travers le châssis</button><button id="eclate" aria-pressed="false">Vue éclatée</button></section>
+<section><h2>Impression sur la X2D</h2><dl><div><dt>Temps</dt><dd>23 h 40</dd></div><div><dt>Plastique</dt><dd>900 g</dd></div><div><dt>Plateaux</dt><dd>4</dd></div><div><dt>Supports</dt><dd>aucun</dd></div></dl></section>
+<section class="col"><a href="Gabarit_essai.stl" download>Gabarit d’essai, à imprimer d’abord</a><a href="Volant_Xbox_X2D.3mf" download>Projet Bambu Studio complet</a><p>La manette affichée est simplifiée, d’après une photo.</p></section></aside>
+<script type="module" src="app.js"></script></body></html>
